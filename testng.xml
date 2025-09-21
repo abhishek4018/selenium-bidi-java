@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Selenium BiDi Test Suite" verbose="1">
+    
+    <!-- Test groups -->
+    <groups>
+        <run>
+            <include name="smoke"/>
+            <include name="regression"/>
+            <include name="bidi"/>
+        </run>
+    </groups>
+    
+    <!-- Test classes -->
+    <test name="Minimal Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.seleniumbidi.tests.MinimalTest">
+                <methods>
+                    <include name="testDriverCreation"/>
+                    <include name="testNavigateToGoogle"/>
+                    <include name="testCurrentUrl"/>
+                    <include name="testPageSourceLength"/>
+                    <include name="testWindowSize"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="BiDi Features Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="bidi"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.seleniumbidi.tests.BiDiFeaturesTest">
+                <methods>
+                    <include name="testConsoleLogsCapture"/>
+                    <include name="testScreenshotCapture"/>
+                    <include name="testBiDiNavigation"/>
+                    <include name="testNetworkMonitoring"/>
+                    <include name="testBiDiEventSubscription"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="Regression Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.seleniumbidi.tests.MinimalTest">
+                <methods>
+                    <include name="testBasicSearchFunctionality"/>
+                    <include name="testMultipleSearches"/>
+                    <include name="testJavaScriptExecution"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Listeners -->
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+    
+</suite>
